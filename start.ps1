@@ -2,6 +2,7 @@ $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $python = Join-Path $root ".venv\Scripts\python.exe"
+$frontendRunner = Join-Path $root "frontend\scripts\react-scripts-with-root-env.js"
 $reactScripts = Join-Path $root "frontend\node_modules\react-scripts\bin\react-scripts.js"
 
 if (-not (Test-Path $python)) {
@@ -21,7 +22,7 @@ $backend = Start-Process -FilePath $python `
 
 Write-Host "Starting frontend at http://localhost:3000"
 $frontend = Start-Process -FilePath "node" `
-    -ArgumentList "`"$reactScripts`" start" `
+    -ArgumentList "`"$frontendRunner`" start" `
     -WorkingDirectory (Join-Path $root "frontend") `
     -WindowStyle Hidden `
     -PassThru

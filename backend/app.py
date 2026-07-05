@@ -3,12 +3,14 @@ from flask_cors import CORS
 from dotenv import load_dotenv
 import os
 import logging
+from pathlib import Path
+
+# Load environment variables
+load_dotenv(Path(__file__).resolve().parent.parent / '.env')
+
 from config import Config
 from services import TranslationService, SpeechService, TokenizationService
 from utils import allowed_file, save_uploaded_file, cleanup_file
-
-# Load environment variables
-load_dotenv()
 
 # Configure logging
 logging.basicConfig(
