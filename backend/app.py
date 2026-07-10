@@ -38,7 +38,12 @@ def health_check():
         'status': 'healthy',
         'message': 'Marathi Translation API is running'
     }), 200
-
+@app.route("/")
+def home():
+    return {
+        "message": "Marathi to Indian Sign Language Converter API",
+        "status": "running"
+    }
 @app.route('/api/translate', methods=['POST'])
 def translate():
     """Translate text endpoint"""
